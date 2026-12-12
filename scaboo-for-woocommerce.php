@@ -3,7 +3,7 @@
  * Plugin Name:       Scaboo for WooCommerce
  * Plugin URI:        https://scaboo.com/integrazioni/siti-web/woocommerce
  * Description:       Connect your WooCommerce store to Scaboo and sell its products on marketplaces and price comparison sites, or bring supplier catalogues into your store. Shows the connection status and lets you revoke Scaboo's access.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SCABOO_WC_VERSION', '1.0.0' );
+define( 'SCABOO_WC_VERSION', '1.1.0' );
 define( 'SCABOO_WC_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/class-scaboo-wc-connection.php';

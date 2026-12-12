@@ -159,20 +159,24 @@ class Scaboo_WC_Admin {
 			<div class="scaboo-wc-card">
 				<h2><?php esc_html_e( 'How to connect', 'scaboo-for-woocommerce' ); ?></h2>
 				<ol class="scaboo-wc-steps">
+					<li>
+						<?php esc_html_e( 'Create an API key for Scaboo: description "Scaboo", an administrator as user, permissions "Read/Write". Keep the page open: WooCommerce shows the consumer key and secret only once.', 'scaboo-for-woocommerce' ); ?>
+						<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=advanced&section=keys&create-key=1' ) ); ?>"><?php esc_html_e( 'Create the key', 'scaboo-for-woocommerce' ); ?></a>
+					</li>
 					<li><?php esc_html_e( 'Log in to Scaboo (or create an account) and add a WooCommerce channel: as a catalogue, to read products from this store, or as a sales channel, to send products to it.', 'scaboo-for-woocommerce' ); ?></li>
 					<li>
-						<?php esc_html_e( 'As store URL, enter this address and save:', 'scaboo-for-woocommerce' ); ?>
+						<?php esc_html_e( 'Enter this store address, paste the consumer key and secret and save:', 'scaboo-for-woocommerce' ); ?>
 						<input type="text" class="regular-text code" readonly value="<?php echo esc_attr( home_url( '/' ) ); ?>">
 					</li>
-					<li><?php esc_html_e( 'Press "Connect WooCommerce" in Scaboo and approve: WooCommerce creates an API key just for Scaboo. You will see it here, and you can revoke it at any time.', 'scaboo-for-woocommerce' ); ?></li>
 				</ol>
+				<p class="description"><?php esc_html_e( 'If the key description starts with "Scaboo", you will see the key on this page and you can revoke it at any time.', 'scaboo-for-woocommerce' ); ?></p>
 				<p>
 					<a class="button button-primary" href="<?php echo esc_url( self::APP_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open Scaboo', 'scaboo-for-woocommerce' ); ?></a>
 					<a class="button" href="<?php echo esc_url( __( 'https://scaboo.com/en/integrations/websites/woocommerce', 'scaboo-for-woocommerce' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'What Scaboo does with WooCommerce', 'scaboo-for-woocommerce' ); ?></a>
 				</p>
 			</div>
 
-			<p class="description"><?php esc_html_e( 'This plugin does not send any data anywhere by itself. Scaboo reads and updates your store only through the WooCommerce REST API, with the key you approved.', 'scaboo-for-woocommerce' ); ?></p>
+			<p class="description"><?php esc_html_e( 'This plugin does not send any data anywhere by itself. Scaboo reads and updates your store only through the WooCommerce REST API, with the key you created for it.', 'scaboo-for-woocommerce' ); ?></p>
 		</div>
 		<?php
 	}

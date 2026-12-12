@@ -4,7 +4,7 @@ Tags: marketplace, ebay, google shopping, price comparison, dropshipping
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,12 +21,12 @@ Sell your WooCommerce products on marketplaces and price comparison sites with S
 
 This plugin is the companion of the connection:
 
-* a page under **WooCommerce > Scaboo** explains how to connect, step by step, and shows the address to use;
+* a page under **WooCommerce > Scaboo** explains how to connect, step by step, with a button that opens the WooCommerce page where you create the API key, and shows the address to use;
 * it checks the things the connection needs (https, permalinks);
 * it shows whether Scaboo has an API key for your store and when it last used it;
 * it lets you revoke Scaboo's access with one click.
 
-The connection itself uses the standard WooCommerce authorization screen: you approve Scaboo and WooCommerce creates an API key just for it. No keys to copy and paste.
+The connection uses a WooCommerce REST API key that you create for Scaboo (WooCommerce > Settings > Advanced > REST API) and paste into Scaboo. Describe it "Scaboo": the plugin then shows it and lets you revoke it.
 
 A Scaboo account is required. Plans and prices are on [scaboo.com](https://scaboo.com).
 
@@ -34,7 +34,7 @@ A Scaboo account is required. Plans and prices are on [scaboo.com](https://scabo
 
 This plugin does not connect to any external service by itself and sends no data.
 
-It links to the Scaboo web app (https://app.scaboo.com) and to the Scaboo website (https://scaboo.com). When you approve the connection in the WooCommerce authorization screen, WooCommerce sends the API key it creates to Scaboo, and Scaboo then reads and updates products and orders of your store through the WooCommerce REST API.
+It links to the Scaboo web app (https://app.scaboo.com) and to the Scaboo website (https://scaboo.com). With the API key you create and paste into Scaboo, Scaboo reads and updates products and orders of your store through the WooCommerce REST API.
 
 Scaboo is a service of Scaboo S.r.l.: [terms of service](https://scaboo.com/condizioni), [privacy policy](https://scaboo.com/privacy).
 
@@ -63,5 +63,14 @@ No. It only adds an admin page and runs nothing on the storefront.
 
 == Changelog ==
 
+= 1.1.0 =
+* The connection now uses a REST API key you create for Scaboo: new steps and a "Create the key" button.
+* The page recognises every key whose description starts with "Scaboo".
+
 = 1.0.0 =
 * First release: connection guide, status of the Scaboo API key, revoke access.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+New connection steps with a REST API key created for Scaboo.

@@ -1,7 +1,7 @@
 <?php
 /**
- * Connection status with Scaboo: the WooCommerce API keys Scaboo received through the
- * WooCommerce authorization screen (description "Scaboo - API ..."), and their revocation.
+ * Connection status with Scaboo: the WooCommerce REST API keys created for Scaboo (description
+ * starting with "Scaboo"), and their revocation.
  *
  * @package Scaboo_For_WooCommerce
  */
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 class Scaboo_WC_Connection {
 
 	/**
-	 * App name Scaboo uses when asking for authorization: WooCommerce puts it at the start of the key description.
+	 * Start of the description of the keys created for Scaboo (the page asks to describe them "Scaboo").
 	 */
 	const APP_NAME = 'Scaboo';
 
@@ -31,7 +31,7 @@ class Scaboo_WC_Connection {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT key_id, user_id, permissions, truncated_key, last_access FROM {$wpdb->prefix}woocommerce_api_keys WHERE description LIKE %s ORDER BY key_id DESC",
-				$wpdb->esc_like( self::APP_NAME . ' - API' ) . '%'
+				$wpdb->esc_like( self::APP_NAME ) . '%'
 			),
 			ARRAY_A
 		);
@@ -53,7 +53,7 @@ class Scaboo_WC_Connection {
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->prefix}woocommerce_api_keys WHERE key_id = %d AND description LIKE %s",
 				absint( $key_id ),
-				$wpdb->esc_like( self::APP_NAME . ' - API' ) . '%'
+				$wpdb->esc_like( self::APP_NAME ) . '%'
 			)
 		);
 
@@ -61,7 +61,7 @@ class Scaboo_WC_Connection {
 	}
 
 	/**
-	 * Checks needed for the WooCommerce authorization to work.
+	 * Checks needed for Scaboo to reach the store through the WooCommerce REST API.
 	 *
 	 * @return string[] Problems found (empty = all good).
 	 */
@@ -77,7 +77,7 @@ class Scaboo_WC_Connection {
 		}
 
 		if ( '' === (string) get_option( 'permalink_structure' ) ) {
-			$problems[] = __( 'Permalinks are set to "Plain": choose any other option in Settings > Permalinks, otherwise WooCommerce cannot show the authorization page.', 'scaboo-for-woocommerce' );
+			$problems[] = __( 'Permalinks are set to "Plain": choose any other option in Settings > Permalinks, otherwise Scaboo cannot reach the WooCommerce REST API.', 'scaboo-for-woocommerce' );
 		}
 
 		return $problems;
